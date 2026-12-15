@@ -1,12 +1,12 @@
 # ImóvelRadar
 
-Plataforma independente de exploração dos imóveis disponibilizados pela CAIXA. Versão 1.0.1 — preparação para hospedagem estática.
+Plataforma independente de exploração dos imóveis disponibilizados pela CAIXA. Versão 2.0.0 — catálogo compartilhado no Supabase e hospedagem estática no Cloudflare.
 
 ## Funcionalidades
 
 Importação de CSVs das 27 UFs, consolidação por identificador, filtros, indicadores, cartões/tabela, favoritos, comparação de até quatro imóveis, notas, simulador financeiro, histórico, exportação CSV e backup JSON. Coletor Python experimental para listas, detalhes, URLs de fotos e documentos oficiais.
 
-Fonte: [listas oficiais](https://venda-imoveis.caixa.gov.br/sistema/download-lista.asp). Não afiliado à CAIXA. Confirme disponibilidade, documentos e condições na fonte. Não há dados reais incluídos; exemplos são fictícios.
+Fonte: [listas oficiais](https://venda-imoveis.caixa.gov.br/sistema/download-lista.asp). Não afiliado à CAIXA. Confirme disponibilidade, documentos e condições na fonte. A base nacional é abastecida exclusivamente com dados oficiais. A demonstração local é fictícia.
 
 ## Executar localmente
 
@@ -18,7 +18,11 @@ python collector/server.py
 
 Abra http://127.0.0.1:8765. Acesse Central de dados. O servidor é limitado à interface de loopback; não o exponha publicamente. Importação manual também funciona abrindo `public/index.html`.
 
-## Publicação Cloudflare Pages
+## Catálogo nacional e banco de dados
+
+Consulte o [site publicado](https://imoveiscaixa.roger-jonas.workers.dev/). O catálogo nacional é lido diretamente do Supabase com RLS e chave publicável. O importador administrativo `collector/publish_catalog.py` publica dados oficiais usando uma chave secreta mantida exclusivamente fora do frontend. Veja [integração Supabase e importação](docs/SUPABASE.md).
+
+## Publicação no Cloudflare
 
 Repositório: [`RogerJonas/ImoveisCaixa`](https://github.com/RogerJonas/ImoveisCaixa), atualmente público. Somente código-fonte e documentação devem ser publicados. O projeto já foi conectado ao Cloudflare pelo proprietário; confirme as seguintes configurações em Workers & Pages:
 
@@ -29,18 +33,19 @@ Repositório: [`RogerJonas/ImoveisCaixa`](https://github.com/RogerJonas/ImoveisC
 | Build command | `exit 0` (ou vazio) |
 | Build output directory | `public` |
 | Root directory | raiz do repositório (vazio) |
-| Environment variables | nenhuma |
+| Environment variables | nenhuma para leitura pública do catálogo |
 
-O Cloudflare publicará somente `public/`. A cada push em `main`, o Pages fará novo deploy. Consulte [documentação oficial](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/).
+O Cloudflare publica somente `public/`. A cada push em `main`, a integração Git deve gerar um novo deploy. Consulte [documentação oficial](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/).
 
 ## Diferenças entre edições
 
-- **Web hospedada:** importação manual de CSV, restauração JSON, todas as ferramentas de catálogo; dados ficam no IndexedDB do navegador, por origem. Não há API Python hospedada nem base nacional compartilhada.
+- **Web hospedada:** catálogo nacional compartilhado (Supabase, leitura pública), além de modo local com importação manual de CSV, restauração JSON e dados no IndexedDB. Não existe API Python hospedada.
 - **Local:** mesmas ferramentas, mais coleta experimental sequencial de listas e páginas individuais. Em HTTP 401/403/429 a coleta é interrompida; não contorna bloqueios. Links PDF somente quando encontrados explicitamente no HTML.
-- Para transferir dados enriquecidos, exporte backup JSON na edição local e restaure na edição hospedada. Não envie CSVs, matrículas ou backups pessoais ao GitHub. O backup pode conter notas privadas.
+- Para transferir dados enriquecidos ao catálogo nacional, use o importador administrativo com `--backup`; para manter dados exclusivamente locais, exporte/restaure o backup pela interface. Não envie CSVs, matrículas ou backups pessoais ao GitHub. O backup pode conter notas privadas.
 
 ## Documentação
 
+- [Integração Supabase](docs/SUPABASE.md)
 - [Arquitetura](docs/ARQUITETURA.md)
 - [Roadmap e critérios de aceite](docs/ROADMAP.md)
 - [Publicação e verificação](docs/DEPLOY.md)

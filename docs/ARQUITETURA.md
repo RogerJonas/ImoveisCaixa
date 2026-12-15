@@ -1,3 +1,11 @@
+# Arquitetura 2.0
+
+O site estático publicado no Cloudflare consulta o Supabase via API REST (chave publicável), usando paginação por ID. O banco central possui RLS, catálogo, histórico de alterações e cobertura por UF. A escrita administrativa acontece com Python local e chave secreta fora do frontend; o coletor experimental respeita bloqueios da CAIXA. O modo local IndexedDB preserva os dados privados e a importação manual sem publicar nada. Não há coleta periódica ativa.
+
+Veja detalhes do [modelo e operação](SUPABASE.md).
+
+## Arquitetura da edição local anterior
+
 # Arquitetura
 
 ## Estado atual
