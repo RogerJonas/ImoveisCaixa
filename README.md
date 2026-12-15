@@ -1,6 +1,6 @@
 # ImóvelRadar
 
-Plataforma independente de exploração dos imóveis disponibilizados pela CAIXA. Versão 2.0.0 — catálogo compartilhado no Supabase e hospedagem estática no Cloudflare.
+Plataforma independente de exploração dos imóveis disponibilizados pela CAIXA. Versão 2.1.0 — fotografias oficiais, fila de enriquecimento e catálogo compartilhado no Supabase.
 
 ## Funcionalidades
 
@@ -17,6 +17,10 @@ python collector/server.py
 ```
 
 Abra http://127.0.0.1:8765. Acesse Central de dados. O servidor é limitado à interface de loopback; não o exponha publicamente. Importação manual também funciona abrindo `public/index.html`.
+
+## Fotografias e enriquecimento
+
+O coletor administrativo `collector/enrich_catalog.py` consulta anúncios sequencialmente, valida links oficiais de fotos, identifica documentos e atualiza o Supabase. O site exibe capa, galeria e cobertura. Veja [processo de coleta de fotos](docs/COLETA_FOTOS.md).
 
 ## Catálogo nacional e banco de dados
 

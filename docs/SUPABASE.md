@@ -1,4 +1,6 @@
-# Integração com Supabase — ImóvelRadar 2.0
+# Integração com Supabase — ImóvelRadar 2.1
+
+A versão 2.1 adiciona as migrações de [fotografias e fila](COLETA_FOTOS.md), com validação de URLs sem copiar os arquivos.
 
 ## Projeto da aplicação
 - Projeto dedicado **ImovelRadar**, região São Paulo.
