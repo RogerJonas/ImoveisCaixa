@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.csv
+*.pdf
+*backup*.json
+.venv/
+.DS_Store
+.wrangler/
