@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2 — 2026-12-15
+- Automação Supabase Cron/Edge Function com orçamento de até 1.000 fotos/dia, controle de páginas, lotes exclusivos e autenticação privada.
+- Piloto retornou HTTP 403 na CAIXA; agendamento cadastrado inativo até revisão e autorização de acesso.
+- Documentação operacional e testes do parser de imagens e documentos.
+
 ## 2.1.0
 - Fila administrativa de enriquecimento criada automaticamente para os imóveis novos e existentes.
 - Coletor sequencial com reserva exclusiva, validação de URLs/mime/assinatura de fotos e interrupção em bloqueios.

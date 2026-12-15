@@ -51,3 +51,6 @@ Para amostra administrativamente selecionada, um manifesto JSON contém apenas I
 A Central de dados mostra imóveis consultados e imóveis com fotos, não o conteúdo da fila privada. Para continuar a coleta nacional, executar o comando acima em lotes. A automação periódica ainda não foi ativada; será configurada após validar o piloto e as condições de utilização/acesso. Não replicamos imagens no Storage/R2. Antes de armazenar ou republicar cópias, verifique as permissões de uso da fonte. Os links podem deixar de responder quando a CAIXA altera o anúncio. Imagens não demonstram necessariamente o estado atual do imóvel.
 
 A integração histórica de backups locais permanece disponível para dados do catálogo; prefira o coletor 2.1 para validar fotos e manter tabela normalizada e fila sincronizadas.
+
+## Atualização 2.2 — automação diária
+A automação de até 1.000 solicitações de imagens por dia foi preparada no Supabase. Consulte [AUTOMACAO_FOTOS.md](AUTOMACAO_FOTOS.md) para arquitetura, auditoria e estado operacional. Em 15/12/2026, o piloto recebeu HTTP 403 na fonte, por isso o agendamento está inativo até autorização de acesso.
