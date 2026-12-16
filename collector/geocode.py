@@ -80,7 +80,13 @@ def match(items,archives,cities):
             ordered=sorted(candidates)
             cx,cy=median(x for _,x,y in ordered),median(y for _,x,y in ordered)
             _,lat,lon=min(ordered,key=lambda t:math.hypot(t[1]-cx,t[2]-cy))
-            if district(p['district']) and all(n==district(p['district']) and math.hypot(x-lat,y-lon)*111320<=250 for n,x,y in ordered):
+            distances=[math.hypot(x-lat,y-lon)*111320 for _,x,y in ordered]
+            compact=max(distances)<=250
+            # Conjuntos grandes: tolerar pontos isolados apenas em núcleos densos.
+            dense=(len(ordered)>=20 and 'APTO' in norm(p['address'])
+                   and sum(d<=120 for d in distances)>=.95*len(ordered)
+                   and max(distances)<500)
+            if district(p['district']) and all(n==district(p['district']) for n,_,_ in ordered) and (compact or dense):
                 row.update(status='condominio' if k in multi or len(ordered)>1 else 'endereco',lat=lat,lon=lon,key='|'.join(k))
         results.append(row)
     return results
