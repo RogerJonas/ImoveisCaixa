@@ -132,6 +132,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.valid_host():return self.respond({'error':'Host local inválido.'},403)
         path=urlparse(self.path).path
+        if path in ('/mapa.js','/mapa.css','/locais.json','/municipios-LICENSE.txt'):
+            b=(ROOT/path[1:]).read_bytes()
+            self.send_response(200)
+            self.send_header('Content-Type',{'js':'text/javascript','css':'text/css','json':'application/json','txt':'text/plain'}[path.split('.')[-1]]+'; charset=utf-8')
+            self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b);return
         if path in ('/','/index.html'):
             b=(ROOT/'index.html').read_bytes();self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Content-Length',str(len(b)));self.send_header('X-Content-Type-Options','nosniff');self.end_headers();self.wfile.write(b)
         elif path=='/api/health':self.respond({'ok':True})

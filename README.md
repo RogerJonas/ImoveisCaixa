@@ -1,6 +1,6 @@
 # ImóvelRadar
 
-Plataforma independente de exploração dos imóveis disponibilizados pela CAIXA. Versão 2.3.0 — fotografias oficiais, fila de enriquecimento, catálogo compartilhado e automação diária configurada (pausada).
+Plataforma independente de exploração dos imóveis disponibilizados pela CAIXA. Versão 3.0.0 — fotografias oficiais, fila de enriquecimento, catálogo compartilhado e automação diária configurada (pausada).
 
 ## Funcionalidades
 
@@ -60,3 +60,10 @@ O Cloudflare publica somente `public/`. A cada push em `main`, a integração Gi
 - [Processamento diário de fotografias](docs/AUTOMACAO_FOTOS.md): limite de 1.000 solicitações de imagem/dia. O agendamento foi configurado, mas está pausado por HTTP 403 durante o piloto no Supabase.
 
 - [Cadência de uma foto por minuto (2.3)](docs/COLETA_UM_POR_MINUTO.md).
+
+## Mapa — versão 3.0
+Abra o catálogo via Cloudflare ou servidor local, selecione os filtros e clique em Mapa. Os marcadores representam contagens agregadas, nunca coordenadas exatas de imóveis. Os dados de referência são estáticos, sem alterações no banco ou envio em lote de endereços. A busca individual abre o Google Maps com o endereço selecionado.
+
+- Municípios: https://github.com/kelvins/municipios-brasileiros (MIT, licença em public/municipios-LICENSE.txt).
+- Joinville: pontos internos dos polígonos de bairros do IBGE, Censo 2022, SC_bairros_CD2022.zip. Sem correspondência de bairro, usa-se o município. Anúncios sem referência ficam disponíveis no botão separado.
+- Leaflet 1.9.4 e OpenStreetMap. Antes de ampliar o tráfego, revisar https://operations.osmfoundation.org/policies/tiles/ e contratar provedor se necessário.
