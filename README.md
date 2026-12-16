@@ -1,6 +1,6 @@
 # ImóvelRadar
 
-Plataforma independente de exploração dos imóveis disponibilizados pela CAIXA. Versão 3.0.0 — fotografias oficiais, fila de enriquecimento, catálogo compartilhado e automação diária configurada (pausada).
+Plataforma independente de exploração dos imóveis disponibilizados pela CAIXA. Versão 3.1.0 — fotografias oficiais, fila de enriquecimento, catálogo compartilhado e automação diária configurada (pausada).
 
 ## Funcionalidades
 
@@ -67,3 +67,14 @@ Abra o catálogo via Cloudflare ou servidor local, selecione os filtros e clique
 - Municípios: https://github.com/kelvins/municipios-brasileiros (MIT, licença em public/municipios-LICENSE.txt).
 - Joinville: pontos internos dos polígonos de bairros do IBGE, Censo 2022, SC_bairros_CD2022.zip. Sem correspondência de bairro, usa-se o município. Anúncios sem referência ficam disponíveis no botão separado.
 - Leaflet 1.9.4 e OpenStreetMap. Antes de ampliar o tráfego, revisar https://operations.osmfoundation.org/policies/tiles/ e contratar provedor se necessário.
+
+## 3.1 — CNEFE e PostGIS
+Aplicar database/geocoding.sql antes do frontend. O Supabase mantém um registro por anúncio e indexa os pontos em SIRGAS/WGS84 para uso no mapa (SRID 4326, coordenadas originais do IBGE sem transformação de datum). Alterações no endereço removem a correspondência anterior. A Central de dados exibe a cobertura por UF.
+
+Com Python 3.9+, definir SUPABASE_SECRET_KEY somente no ambiente administrativo. Executar na raiz:
+- `python collector/geocode_batch.py --uf SC` para simular os pendentes e gerar relatório local.
+- `python collector/geocode_batch.py --uf RJ SP --publish` processa e grava as UFs indicadas.
+- `python collector/geocode_batch.py --uf BR` percorre as 27 UFs com pendências sem publicar. Reservar espaço para arquivos estaduais em geo-cache. O modo nacional não é agendado.
+- Para reproduzir o cruzamento offline, usar `python collector/geocode.py catalogo.json municipios.json resultado.json 42_SC.zip`. O catálogo é uma lista de id, uf, city, district, address. Usar o JSON de municípios de kelvins/municipios-brasileiros e o ZIP estadual do IBGE.
+
+Fonte: [IBGE, CNEFE 2022](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/). Leitura sequencial. Exige município, logradouro normalizado, número sem modificador, localidade igual ao bairro e NV_GEO_COORD 1. Se houver vários pontos próximos, escolhe o ponto observado mais próximo da mediana, exigindo que todos estejam a até 250 m dele. O rótulo conjunto indica agrupamento espacial, sem identificação da unidade. Ausências, divergências e formatos sem número ficam para revisão. A base censitária não confirma o estado ou endereço atual da unidade.
