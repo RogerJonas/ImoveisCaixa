@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3 — 2026-12-16
+- Agendamento por minuto, uma fotografia por execução e intervalo móvel mínimo de 60 segundos no banco de dados.
+- Continuidade de galerias parciais e teto de 1.000 solicitações de fotos/dia.
+- Rotina inativa por HTTP 403 na origem, sem novas solicitações à CAIXA.
+
 ## 2.2 — 2026-12-15
 - Automação Supabase Cron/Edge Function com orçamento de até 1.000 fotos/dia, controle de páginas, lotes exclusivos e autenticação privada.
 - Piloto retornou HTTP 403 na CAIXA; agendamento cadastrado inativo até revisão e autorização de acesso.

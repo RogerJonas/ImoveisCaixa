@@ -1,6 +1,6 @@
 # ImóvelRadar
 
-Plataforma independente de exploração dos imóveis disponibilizados pela CAIXA. Versão 2.2.0 — fotografias oficiais, fila de enriquecimento, catálogo compartilhado e automação diária configurada (pausada).
+Plataforma independente de exploração dos imóveis disponibilizados pela CAIXA. Versão 2.3.0 — fotografias oficiais, fila de enriquecimento, catálogo compartilhado e automação diária configurada (pausada).
 
 ## Funcionalidades
 
@@ -58,3 +58,5 @@ O Cloudflare publica somente `public/`. A cada push em `main`, a integração Gi
 ### Automação de fotografias (2.2)
 
 - [Processamento diário de fotografias](docs/AUTOMACAO_FOTOS.md): limite de 1.000 solicitações de imagem/dia. O agendamento foi configurado, mas está pausado por HTTP 403 durante o piloto no Supabase.
+
+- [Cadência de uma foto por minuto (2.3)](docs/COLETA_UM_POR_MINUTO.md).

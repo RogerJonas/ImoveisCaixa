@@ -1,4 +1,6 @@
-# Coleta automática de fotos — versão 2.2
+# Coleta automática de fotos — versão 2.2 (histórico)
+
+**Atualização 2.3:** [uma fotografia por minuto](COLETA_UM_POR_MINUTO.md) substitui a cadência de cinco minutos.
 
 ## Meta e arquitetura
 - Até **1.000 solicitações de fotografias por dia**, com registro separado das validações efetivas e das páginas de anúncios consultadas.
@@ -28,7 +30,7 @@ from public.ir_photo_daily order by day desc;
 select status,count(*) from public.fila_enriquecimento group by status order by status;
 
 select jobname,schedule,active from cron.job
-where jobname='imovelradar-photo-worker-every-5min';
+where jobname='imovelradar-photo-worker-every-minute';
 ```
 
 Não consulte nem imprima o token, o hash ou cabeçalhos privados. O pg_net é uma extensão gerenciada; os grants padrão do schema net não puderam ser revogados pelo administrador do projeto, portanto o token é de uso único e expira rapidamente. Não exponha o schema net pela Data API. A fila e contadores são dados administrativos, não expostos ao visitante. Os dados do catálogo e imagens previamente validadas permanecem disponíveis.
