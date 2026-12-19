@@ -10,13 +10,21 @@ def lot_id(value):
 def parse_lot(address):
     first=address.split(',')[0]
     if not re.search(r',\s*N[.]\s*(?:S/?N|0+)\s*,',address,re.I):return
-    if not re.match(r'^(RUA|AVENIDA|AV|R|ALAMEDA|TRAVESSA) ',street(first)):return
+    primary=re.fullmatch(r'(?:QUADRA|QD) *([0-9]+[A-Z]?)',norm(first))
+    if not primary and not re.match(r'^(RUA|AVENIDA|AV|R|ALAMEDA|TRAVESSA) ',street(first)):return
     result=[]
     for label in ('QUADRA|QD','LOTE|LT'):
-        tokens=re.findall(r'\b(?:'+label+r')[. ]*([0-9]+[A-Z]?)(?=\s*(?:,|$|(?:QD|LT|QUADRA|LOTE|BL|CASA|APTO|BLOCO)\b))',address.upper())
+        tokens=re.findall(r'\b(?:'+label+r')[. ]*([0-9]+[A-Z]?)(?=\s*(?:,|$|(?:QD|LT|QUADRA|LOTE|BL|CASA|APTO|BLOCO|RUA|AVENIDA|CONJ|CONJUNTO|CS|PAV)\b))',address.upper())
         if len(tokens)!=1 or lot_id(tokens[0])=='0':return
         result.append(lot_id(tokens[0]))
+    if primary:
+        if lot_id(primary[1])!=result[0]:return
+        first='QUADRA '+result[0]
     return street(first),*result
+
+def subdivision(s):
+    m=re.search(r'\b(?:CONJUNTO|CONJ|CJ)[. ]*([A-Z0-9]+)\b',s.upper())
+    return lot_id(m[1]) if m else ''
 
 def lots(rows,cities,archive):
     code=archive.split('/')[-1][:2]
@@ -28,7 +36,7 @@ def lots(rows,cities,archive):
         ids=names[norm(p['city'])]
         a=parse_lot(p['address'])
         if a and p['district'] and len(ids)==1 and p['status']=='revisar':
-            targets[(ids[0],district(p['district']),*a)].append(p)
+            targets[(ids[0],district(p['district']),*a,subdivision(p['address']))].append(p)
     if not targets:return []
     with zipfile.ZipFile(archive) as z:
         for name in z.namelist():
@@ -39,7 +47,14 @@ def lots(rows,cities,archive):
                     r=next(csv.reader([line.decode('utf8')],delimiter=';'))
                     if len(r)<28 or r[27] not in ('1','2'):continue
                     pairs=dict(zip(r[15:25:2],r[16:25:2]))
-                    k=(r[2],district(r[9]),street(' '.join(r[10:13])),lot_id(pairs.get('QUADRA','')),lot_id(pairs.get('LOTE','')))
+                    street_name=street(' '.join(r[10:13]))
+                    block=lot_id(pairs.get('QUADRA',''))
+                    primary=re.fullmatch(r'QUADRA ([0-9]+[A-Z]?)',street_name)
+                    if primary:
+                        if block and block!=lot_id(primary[1]):continue
+                        block=lot_id(primary[1])
+                        street_name='QUADRA '+block
+                    k=(r[2],district(r[9]),street_name,block,lot_id(pairs.get('LOTE','')),lot_id(pairs.get('CONJUNTO','')))
                     if k not in targets:continue
                     try:x,y=float(r[25]),float(r[26])
                     except ValueError:continue
