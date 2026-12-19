@@ -9,6 +9,9 @@ class Lots(unittest.TestCase):
         self.assertEqual(parse_lot('AV. DAS ROSAS, N. S/N, QD 45 LT 06'),('AVENIDA DAS ROSAS','45','6'))
         self.assertIsNone(parse_lot('RUA A, N. SN, LT 23 A, QD 1'))
         self.assertIsNone(parse_lot('RUA A, N. 100, LT 23, QD 1'))
+    def test_primary_block(self):
+        self.assertEqual(parse_lot('QUADRA 07, N. SN, LT 13, APTO 102'),('QUADRA 7','7','13'))
+        self.assertIsNone(parse_lot('QUADRA 7, N. SN, LT 03 QD 22'))
     def test_lots(self):
         p=dict(city='Cidade',district='Centro',address='RUA A, N. SN, LT 23, QD 1',status='revisar')
         cities=[dict(nome='Cidade',codigo_uf=52,codigo_ibge=5200000)]
