@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.request import Request,urlopen
 from urllib.parse import urlencode
 from geocode import match
+from geocode_lots import lots
 from publish_catalog import Publisher,DEFAULT_URL,stamp
 
 BASE='https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/'
@@ -43,6 +44,8 @@ if __name__=='__main__':
         archive=args.dir/filename
         obtain(BASE+filename,archive)
         results=match(items,[archive],cities)
+        by_lot={r['id']:r for r in lots(results,cities,str(archive))}
+        results=[by_lot.get(r['id'],r) for r in results]
         (args.dir/(uf+'.json')).write_text(json.dumps(results,ensure_ascii=False),encoding='utf8')
         print(uf,len(results),'processados,',sum('lat' in r for r in results),'com ponto')
         if args.publish:
